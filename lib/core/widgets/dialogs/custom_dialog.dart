@@ -49,7 +49,7 @@ class CustomDialog extends StatefulWidget {
       barrierLabel: '',
       barrierColor: AppColors.black.withValues(alpha: 0.4),
       transitionDuration: const Duration(milliseconds: 300),
-      pageBuilder: (_, __, ___) => const SizedBox.shrink(),
+      pageBuilder: (_, _, _) => const SizedBox.shrink(),
       transitionBuilder: (context, anim1, _, childWidget) {
         return Transform.scale(
           scale: Curves.easeOutBack.transform(anim1.value),

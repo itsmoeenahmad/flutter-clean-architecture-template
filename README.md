@@ -250,15 +250,15 @@ class YourFeatureDi {
     di.registerLazySingleton<YourRemoteDataSource>(
       () => YourRemoteDataSourceImpl(di()),
     );
-    
+
     // Register repositories
     di.registerLazySingleton<YourRepository>(
       () => YourRepositoryImpl(di()),
     );
-    
+
     // Register use cases
     di.registerLazySingleton(() => YourUseCase(di()));
-    
+
     // Register providers (factories for screen-level)
     di.registerFactory(() => YourProvider(di()));
   }
@@ -272,7 +272,7 @@ Add to `lib/app/injection_container.dart`:
 ```dart
 Future<void> initializeDependencies() async {
   // ...existing registrations...
-  
+
   // Your Feature Dependencies
   YourFeatureDi().init();
 }
@@ -336,8 +336,8 @@ class YourScreen extends StatelessWidget {
 ## Layer Responsibilities
 
 ### Domain Layer
-**Purpose**: Business logic and contracts  
-**Contains**: Entities, Use Cases, Repository Interfaces  
+**Purpose**: Business logic and contracts
+**Contains**: Entities, Use Cases, Repository Interfaces
 **Rules**:
 - ❌ No Flutter dependencies
 - ❌ No external packages (except core Dart)
@@ -345,8 +345,8 @@ class YourScreen extends StatelessWidget {
 - ✔ Framework-independent
 
 ### Data Layer
-**Purpose**: Data fetching and persistence  
-**Contains**: Models, Data Sources, Repository Implementations  
+**Purpose**: Data fetching and persistence
+**Contains**: Models, Data Sources, Repository Implementations
 **Rules**:
 - ❌ No Flutter UI code
 - ❌ No dependency on presentation
@@ -354,8 +354,8 @@ class YourScreen extends StatelessWidget {
 - ✔ Implements domain contracts
 
 ### Presentation Layer
-**Purpose**: UI and user interactions  
-**Contains**: Screens, Widgets, Providers (ChangeNotifier)  
+**Purpose**: UI and user interactions
+**Contains**: Screens, Widgets, Providers (ChangeNotifier)
 **Rules**:
 - ✔ Can depend on domain layer
 - ❌ Cannot depend on data layer directly

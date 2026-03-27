@@ -1,11 +1,11 @@
-import '../enums/app_enums.dart';
+import '../../enums/app_enums.dart';
 import 'package:flutter/material.dart';
-import 'animated/animated_button.dart';
-import '../constants/app_constants.dart';
-import '../extensions/widget_extensions.dart';
-import '../extensions/context_extensions.dart';
-import '../extensions/responsive_extension.dart';
-import '../services/network/network_service.dart';
+import '../animated/animated_button.dart';
+import '../../constants/app_constants.dart';
+import '../../extensions/widget_extensions.dart';
+import '../../extensions/context_extensions.dart';
+import '../../extensions/responsive_extension.dart';
+import '../../services/network/network_service.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:cleanarchitecturetemplate/core/widgets/snackbars/custom_snackbars.dart';
 

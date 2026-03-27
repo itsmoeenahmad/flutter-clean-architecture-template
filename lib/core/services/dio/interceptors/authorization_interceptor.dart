@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
-import '../../local storage/local_storage_service.dart';
+import 'package:flutter/material.dart';
 import '../refresh token/refresh_token.dart';
+import '../../local storage/local_storage_service.dart';
 
 class AuthorizationInterceptor extends Interceptor {
   // LocalStorageInstance - for getting the saved access & refresh tokens.
@@ -26,43 +27,42 @@ class AuthorizationInterceptor extends Interceptor {
       final accessToken = 'await localStorageService.getAccessToken()';
       final refreshToken = 'await localStorageService.getRefreshToken()';
       final expiryTimeStr = 'await localStorageService.getExpiryTime()';
+      debugPrint(accessToken);
 
       // Checking the access token status
-      if (accessToken != null && expiryTimeStr != null) {
-        final expiryTime = DateTime.tryParse(expiryTimeStr);
-        final now = DateTime.now();
-        // Only refreshing: if token is about to expire (within 1 hour) or already expired
-        if (expiryTime != null &&
-            now.isAfter(expiryTime.subtract(Duration(hours: 1)))) {
-          if (refreshToken != null && refreshToken.isNotEmpty) {
-            try {
-              final refreshApi = RefreshTokenAPI();
-              final response = await refreshApi.refresh(refreshToken);
+      final expiryTime = DateTime.tryParse(expiryTimeStr);
+      final now = DateTime.now();
+      // Only refreshing: if token is about to expire (within 1 hour) or already expired
+      if (expiryTime != null &&
+          now.isAfter(expiryTime.subtract(Duration(hours: 1)))) {
+        if (refreshToken.isNotEmpty) {
+          try {
+            final refreshApi = RefreshTokenAPI();
+            final response = await refreshApi.refresh(refreshToken);
 
-              final data = response.data;
-              final newAccess = data['access_token'];
-              final newRefresh = data['refresh_token'];
+            final data = response.data;
+            final newAccess = data['access_token'];
+            final newRefresh = data['refresh_token'];
 
-              if (newAccess != null) {
-                //await localStorageService.saveAccessToken(newAccess.toString());
-                if (newRefresh != null) {
-                  // await localStorageService.saveRefreshToken(newRefresh.toString());
-                }
-                // await localStorageService.saveExpiryTime(
-                //     DateTime.now().add(Duration(hours: 10)).toIso8601String());
-              } else {
-                // await localStorageService.clearTokens();
+            if (newAccess != null) {
+              //await localStorageService.saveAccessToken(newAccess.toString());
+              if (newRefresh != null) {
+                // await localStorageService.saveRefreshToken(newRefresh.toString());
               }
-            } catch (_) {
-              //await localStorageService.clearTokens();
+              // await localStorageService.saveExpiryTime(
+              //     DateTime.now().add(Duration(hours: 10)).toIso8601String());
+            } else {
+              // await localStorageService.clearTokens();
             }
+          } catch (_) {
+            //await localStorageService.clearTokens();
           }
         }
       }
 
       // Attaching latest tokens
       final updatedAccessToken = 'await localStorageService.getAccessToken()';
-      if (updatedAccessToken != null && updatedAccessToken.isNotEmpty) {
+      if (updatedAccessToken.isNotEmpty) {
         options.headers['Authorization'] = 'Bearer $updatedAccessToken';
       }
       handler.next(options);
@@ -77,7 +77,7 @@ class AuthorizationInterceptor extends Interceptor {
     // Fallback: if API returns 401 → try refresh
     if (err.response?.statusCode == 401) {
       final refreshToken = 'await localStorageService.getRefreshToken()';
-      if (refreshToken == null || refreshToken.isEmpty) {
+      if (refreshToken.isEmpty) {
         // await localStorageService.clearTokens();
         return handler.next(err);
       }

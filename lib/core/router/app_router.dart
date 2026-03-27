@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cleanarchitecturetemplate/core/router/route_names.dart';
-import 'package:cleanarchitecturetemplate/core/router/route_transitions.dart';
 
 class AppRouter {
   static final GoRouter appRouter = GoRouter(

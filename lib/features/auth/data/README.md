@@ -28,5 +28,5 @@ The **data layer** is responsible for:
 - ✔ Implements domain contracts
 
 ## Example Flow
-UI → Provider → UseCase → Repository (interface)  
+UI → Provider → UseCase → Repository (interface)
 → RepositoryImpl → RemoteDataSource → API

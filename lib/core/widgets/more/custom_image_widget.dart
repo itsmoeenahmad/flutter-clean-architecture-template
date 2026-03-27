@@ -55,8 +55,8 @@ class CustomImage extends StatelessWidget {
         height: height,
         width: width,
         fit: fit,
-        placeholder: (_, __) => _placeholder(),
-        errorWidget: (_, __, ___) => _error(),
+        placeholder: (_, _) => _placeholder(),
+        errorWidget: (_, _, _) => _error(),
       );
     }
 
